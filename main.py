@@ -6,13 +6,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections import deque
 
 
-def solve(lines):
-    idx = 0
-    t = int(lines[idx]); idx += 1
+def solve(tok):
+    # tok: whitespace-separated tokens (rows contain no spaces), so CR/LF,
+    # blank lines and trailing blanks cannot break parsing.
+    t = int(tok[0]); idx = 1
     out = []
     for _ in range(t):
-        r, c = map(int, lines[idx].split()); idx += 1
-        grid = lines[idx:idx + r]; idx += r
+        r, c = int(tok[idx]), int(tok[idx + 1]); idx += 2
+        grid = tok[idx:idx + r]; idx += r
         start = end = None
         for y in range(r):
             row = grid[y]
@@ -43,11 +44,8 @@ def main():
     output_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
     in_name = next(f for f in os.listdir(input_dir) if f.endswith('.in'))
     case_id = in_name[:-3]
-    with open(os.path.join(input_dir, in_name), 'r', newline='\n') as f:
-        lines = f.read().split('\n')
-    if lines and lines[-1] == '':
-        lines.pop()
-    answers = solve(lines)
+    with open(os.path.join(input_dir, in_name)) as f:
+        answers = solve(f.read().split())
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, case_id + '.out'), 'w', newline='\n') as f:
         f.write('\n'.join(answers) + '\n')
